@@ -113,6 +113,9 @@ STATICFILES_DIRS = [
 # Mar: for whitenoise storage
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
+# Fall back to the file itself when the manifest has no entry, instead of a 500.
+WHITENOISE_MANIFEST_STRICT = False
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Mar: DataFlair for Local Memory Cache (do not change)
