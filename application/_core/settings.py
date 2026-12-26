@@ -111,10 +111,11 @@ STATICFILES_DIRS = [
 # STATIC_ROOT = BASE_DIR.parent / "production-cdn" / "static"
 
 # Mar: for whitenoise storage
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
-
-# Fall back to the file itself when the manifest has no entry, instead of a 500.
-WHITENOISE_MANIFEST_STRICT = False
+# No manifest lookup: a missing static file gives one 404, not a 500 on every page.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
