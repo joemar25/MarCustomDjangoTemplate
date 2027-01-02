@@ -540,14 +540,14 @@ h1 em {
   width: 100%;
   min-inline-size: 0;
   min-height: 48px;
-  padding: 11px 14px;
+  padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 9px;
   color: var(--ink);
   background: var(--surface);
   font: inherit;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.5;
   cursor: pointer;
 }
 .preference-select:not(:disabled):hover {
@@ -568,11 +568,16 @@ h1 em {
 /* Enhance desktop pickers where supported; touch keeps the OS picker. */
 @supports (appearance: base-select) {
   @media (hover: hover) and (pointer: fine) {
-    .preference-select,
-    .preference-select::picker(select) {
+    /* Only the trigger is a row. The picker below has independent layout. */
+    .preference-select {
       appearance: base-select;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
     .preference-select::picker(select) {
+      appearance: base-select;
       min-inline-size: anchor-size(width);
       max-inline-size: calc(100vw - 40px);
       max-block-size: min(22rem, 60dvh);
@@ -585,16 +590,25 @@ h1 em {
       background: var(--surface);
       color: var(--ink);
       font: inherit;
-      font-size: 14px;
+      font-size: 16px;
       box-shadow: 0 14px 35px -14px
         color-mix(in srgb, var(--ink) 30%, transparent);
     }
     .preference-select::picker-icon {
+      content: "";
+      display: block;
+      flex: 0 0 auto;
+      inline-size: 8px;
+      block-size: 8px;
+      margin-inline-start: auto;
+      margin-inline-end: 3px;
+      border-inline-end: 1.5px solid currentColor;
+      border-block-end: 1.5px solid currentColor;
       color: var(--muted);
-      margin-inline-start: 18px;
+      transform: translateY(-2px) rotate(45deg);
     }
     .preference-select:open::picker-icon {
-      transform: rotate(180deg);
+      transform: translateY(2px) rotate(225deg);
     }
     .preference-select option {
       display: flex;
