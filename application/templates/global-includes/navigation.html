@@ -1,9 +1,31 @@
 <header class="site-header site-width">
-  <a class="brand" href="{% url 'index' %}" aria-label="Mar starter home"><span class="brand-symbol" aria-hidden="true">m.</span><span>mar<span class="brand-divider"> / </span><span class="brand-caption">django starter</span></span></a>
+  <a class="brand" href="{% url 'index' %}" aria-label="Mar starter home">
+    <span class="brand-symbol" aria-hidden="true">m.</span>
+    <span>
+      mar<span class="brand-divider"> / </span>
+      <span class="brand-caption">django starter</span>
+    </span>
+  </a>
   <nav aria-label="Main">
-    <a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'index_alias' %} aria-current="page"{% endif %}>Overview</a>
-    <a href="{% url 'main' %}"{% if request.resolver_match.url_name == 'main' or request.resolver_match.url_name == 'main_alias' %} aria-current="page"{% endif %}>Example page</a>
-    <a class="preferences-link" href="{% url 'settings' %}"{% if request.resolver_match.url_name == 'settings' %} aria-current="page"{% endif %}>Preferences <span aria-hidden="true">→</span></a>
-    <button type="button" id="fullscreen-btn" class="fullscreen-button" aria-pressed="false" hidden>Full screen</button>
+    <a href="{% url 'index' %}"
+       {% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'index_alias' %}aria-current="page"{% endif %}>
+      Overview
+    </a>
+    <a href="{% url 'main' %}"
+       {% if request.resolver_match.url_name == 'main' or request.resolver_match.url_name == 'main_alias' %}aria-current="page"{% endif %}>
+      Example page
+    </a>
+    <a class="preferences-link"
+       href="{% url 'settings' %}"
+       {% if request.resolver_match.url_name == 'settings' %}aria-current="page"{% endif %}>
+      Preferences <span aria-hidden="true">→</span>
+    </a>
+    <button type="button"
+            id="fullscreen-btn"
+            class="fullscreen-button"
+            aria-pressed="false"
+            hidden>
+      Full screen
+    </button>
   </nav>
 </header>

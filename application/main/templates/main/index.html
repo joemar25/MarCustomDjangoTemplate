@@ -1,36 +1,116 @@
 {% extends 'base.html' %}
+
 {% block title %}A little less setup{% endblock %}
+
 {% block content %}
-<div class="site-width">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span> A personal Django foundation</p>
-      <h1>A little less setup.<br><em>A lot more building.</em></h1>
-      <p class="hero-description">A starter for the parts you build again and again. Shared page layouts, a place for your views, and display settings that make a page feel like yours.</p>
-      <div class="hero-actions"><a class="action action-primary" href="{% url 'settings' %}">Make it yours <span aria-hidden="true">→</span></a><a class="text-link" href="{% url 'main' %}">Explore the example <span aria-hidden="true">→</span></a></div>
-      <p class="origin-label"><span aria-hidden="true">✳</span> Original starter built before I used AI coding tools.</p>
-    </div>
-    <div class="workspace">
-      <div class="workspace-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your next project</span><span class="workspace-tag">Django</span></div>
-      <div class="workspace-body">
-        <p class="eyebrow">A foundation, already in place</p>
-        <h2>Good things start<br>with a simple page.</h2>
-        <p>The layout is here. What you make of it is up to you.</p>
-        <div class="sample-stack"><span>Python</span><span>Django</span><span>Tailwind CSS</span></div>
-        <div class="workspace-note"><span class="note-symbol" aria-hidden="true">Aa</span><div><strong>Your page. Your preferences.</strong><p>Theme, type, text size, and contrast.</p></div></div>
-        <a class="workspace-link" href="{% url 'settings' %}">Try the display controls <span aria-hidden="true">→</span></a>
+  <div class="site-width">
+    {# Keep this layout separate from DaisyUI's overlapping .hero component. #}
+    <section class="starter-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="small-rule" aria-hidden="true"></span>
+          A personal Django foundation
+        </p>
+        <h1>A little less setup.<br><em>A lot more building.</em></h1>
+        <p class="hero-description">
+          A starter for the parts you build again and again. Shared page layouts,
+          a place for your views, and display settings that make a page feel like yours.
+        </p>
+        <div class="hero-actions">
+          <a class="action action-primary" href="{% url 'settings' %}">
+            Make it yours <span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link" href="{% url 'main' %}">
+            Explore the example <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="origin-label">
+          <span aria-hidden="true">✳</span>
+          Original starter built before I used AI coding tools.
+        </p>
       </div>
-      <div class="workspace-bottom"><span class="status-dot" aria-hidden="true"></span> A working template you can extend</div>
-    </div>
-  </section>
-  <section class="foundation" aria-labelledby="foundation-title">
-    <div class="section-heading"><p class="eyebrow">Small foundation. Room to grow.</p><h2 id="foundation-title">The repeated parts, taken care of.</h2></div>
-    <div class="feature-grid">
-      <article><span class="feature-number">01 / Structure</span><h3>A layout to build on.</h3><p>Navigation, page content, and a footer share one base template. Change the shell once and every page follows.</p></article>
-      <article><span class="feature-number">02 / Preferences</span><h3>Comfort is personal.</h3><p>Choose a theme, a font, a text size, and a contrast setting. Your choices stay in this browser when storage is available.</p></article>
-      <article><span class="feature-number">03 / A real example</span><h3>Follow the connection.</h3><p>A small example page shows a Django view passing values into a template. Use it as the start of your own feature.</p></article>
-    </div>
-  </section>
-  <section class="origin-note" aria-labelledby="origin-title"><p class="eyebrow">A note on where this began</p><h2 id="origin-title" lang="fil">Panahong wala pang AI.</h2><p>I built the original starter before I used AI coding tools. This refreshed interface gives that work a clearer home, while keeping its original purpose: less repeated setup for the next Django project.</p><a class="text-link" href="https://github.com/joemar25/MarCustomDjangoTemplate" target="_blank" rel="noopener noreferrer">Explore the source <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></section>
-</div>
+
+      <div class="workspace">
+        <div class="workspace-bar">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>your next project</span>
+          <span class="workspace-tag">Django</span>
+        </div>
+        <div class="workspace-body">
+          <p class="eyebrow">A foundation, already in place</p>
+          <h2>Good things start<br>with a simple page.</h2>
+          <p>The layout is here. What you make of it is up to you.</p>
+          <div class="sample-stack">
+            <span>Python</span>
+            <span>Django</span>
+            <span>Tailwind CSS</span>
+          </div>
+          <div class="workspace-note">
+            <span class="note-symbol" aria-hidden="true">Aa</span>
+            <div>
+              <strong>Your page. Your preferences.</strong>
+              <p>Theme, type, text size, and contrast.</p>
+            </div>
+          </div>
+          <a class="workspace-link" href="{% url 'settings' %}">
+            Try the display controls <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="workspace-bottom">
+          <span class="status-dot" aria-hidden="true"></span>
+          A working template you can extend
+        </div>
+      </div>
+    </section>
+
+    <section class="foundation" aria-labelledby="foundation-title">
+      <div class="section-heading">
+        <p class="eyebrow">Small foundation. Room to grow.</p>
+        <h2 id="foundation-title">The repeated parts, taken care of.</h2>
+      </div>
+      <div class="feature-grid">
+        <article>
+          <span class="feature-number">01 / Structure</span>
+          <h3>A layout to build on.</h3>
+          <p>
+            Navigation, page content, and a footer share one base template.
+            Change the shell once and every page follows.
+          </p>
+        </article>
+        <article>
+          <span class="feature-number">02 / Preferences</span>
+          <h3>Comfort is personal.</h3>
+          <p>
+            Choose a theme, a font, a text size, and a contrast setting.
+            Your choices stay in this browser when storage is available.
+          </p>
+        </article>
+        <article>
+          <span class="feature-number">03 / A real example</span>
+          <h3>Follow the connection.</h3>
+          <p>
+            A small example page shows a Django view passing values into a
+            template. Use it as the start of your own feature.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="origin-note" aria-labelledby="origin-title">
+      <p class="eyebrow">A note on where this began</p>
+      <h2 id="origin-title" lang="fil">Panahong wala pang AI.</h2>
+      <p>
+        I built the original starter before I used AI coding tools.
+        This refreshed interface gives that work a clearer home, while keeping
+        its original purpose: less repeated setup for the next Django project.
+      </p>
+      <a class="text-link"
+         href="https://github.com/joemar25/MarCustomDjangoTemplate"
+         target="_blank"
+         rel="noopener noreferrer">
+        Explore the source <span aria-hidden="true">↗</span>
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </section>
+  </div>
 {% endblock %}

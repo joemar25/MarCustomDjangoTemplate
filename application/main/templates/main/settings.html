@@ -1,19 +1,88 @@
 {% extends 'base.html' %}
+
 {% block title %}Display preferences{% endblock %}
+
 {% block content %}
-<div class="site-width preferences-page">
-  <header class="page-heading"><p class="eyebrow">Make yourself at home</p><h1>A page that feels<br><em>more like you.</em></h1><p>Adjust the display and see it change as you go. These choices apply across the starter, in this browser.</p></header>
-  <noscript><p class="notice">Display preferences need JavaScript. You can still read every page and explore the source.</p></noscript>
-  <div class="preferences-layout">
-    <section class="preferences-panel" aria-labelledby="preferences-title">
-      <div class="panel-heading"><h2 id="preferences-title">Display preferences</h2><span class="panel-tag">Local to your browser</span></div>
-      {% for field in preference_fields %}
-      <div class="preference-field"><label for="{{ field.id }}">{{ field.label }}</label><p id="{{ field.id }}-hint">{{ field.hint }}</p><select id="{{ field.id }}" data-preference="{{ field.key }}" aria-describedby="{{ field.id }}-hint" disabled>{% for option in field.choices %}<option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}</select></div>
-      {% endfor %}
-      <div class="reset-row"><button id="defaultButton" class="action action-secondary" type="button" disabled>Reset to defaults</button><p>Light theme, Open Sans,<br>standard size and contrast.</p></div>
-      <p id="preference-status" class="preference-status" role="status"></p>
-    </section>
-    <section class="reading-preview" aria-labelledby="preview-title"><div class="preview-top"><p class="eyebrow">Live preview</p><span class="preview-marker" aria-hidden="true">Aa</span></div><p class="preview-kicker">A small change in perspective</p><h2 id="preview-title">Good design leaves<br>room for you.</h2><p>Sometimes a different font makes a paragraph easier to follow. Sometimes a quieter theme feels better at the end of the day.</p><p>Try the controls beside this page. The text, surfaces, and colors you see here are the same ones used throughout the starter.</p><blockquote>Start with something simple.<br>Make it comfortable. Then build.</blockquote><div class="preview-sample"><span class="panel-tag">Django</span><a href="{% url 'main' %}">See the example page <span aria-hidden="true">→</span></a></div><p class="preview-footnote">No account. No server-side preference profile.</p></section>
+  <div class="site-width preferences-page">
+    <header class="page-heading">
+      <p class="eyebrow">Make yourself at home</p>
+      <h1>A page that feels<br><em>more like you.</em></h1>
+      <p>
+        Adjust the display and see it change as you go.
+        These choices apply across the starter, in this browser.
+      </p>
+    </header>
+    <noscript>
+      <p class="notice">
+        Display preferences need JavaScript.
+        You can still read every page and explore the source.
+      </p>
+    </noscript>
+
+    <div class="preferences-layout">
+      <section class="preferences-panel" aria-labelledby="preferences-title">
+        <div class="panel-heading">
+          <h2 id="preferences-title">Display preferences</h2>
+          <span class="panel-tag">Local to your browser</span>
+        </div>
+        {% for field in preference_fields %}
+          <div class="preference-field">
+            <label for="{{ field.id }}">{{ field.label }}</label>
+            <p id="{{ field.id }}-hint">{{ field.hint }}</p>
+            {# Native selects own keyboard/touch behavior; CSS styles the picker. #}
+            <select class="preference-select"
+                    id="{{ field.id }}"
+                    name="{{ field.key }}"
+                    data-preference="{{ field.key }}"
+                    aria-describedby="{{ field.id }}-hint"
+                    disabled>
+              {% for option in field.choices %}
+                <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>
+                  {{ option.label }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endfor %}
+        <div class="reset-row">
+          <button id="defaultButton"
+                  class="action action-secondary"
+                  type="button"
+                  disabled>
+            Reset to defaults
+          </button>
+          <p>Light theme, Open Sans,<br>standard size and contrast.</p>
+        </div>
+        <p id="preference-status" class="preference-status" role="status"></p>
+      </section>
+
+      <section class="reading-preview" aria-labelledby="preview-title">
+        <div class="preview-top">
+          <p class="eyebrow">Live preview</p>
+          <span class="preview-marker" aria-hidden="true">Aa</span>
+        </div>
+        <p class="preview-kicker">A small change in perspective</p>
+        <h2 id="preview-title">Good design leaves<br>room for you.</h2>
+        <p>
+          Sometimes a different font makes a paragraph easier to follow.
+          Sometimes a quieter theme feels better at the end of the day.
+        </p>
+        <p>
+          Try the controls beside this page. The text, surfaces, and colors you
+          see here are the same ones used throughout the starter.
+        </p>
+        <blockquote>
+          Start with something simple.<br>
+          Make it comfortable. Then build.
+        </blockquote>
+        <div class="preview-sample">
+          <span class="panel-tag">Django</span>
+          <a href="{% url 'main' %}">
+            See the example page <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="preview-footnote">No account. No server-side preference profile.</p>
+      </section>
+    </div>
   </div>
-</div>
 {% endblock %}
