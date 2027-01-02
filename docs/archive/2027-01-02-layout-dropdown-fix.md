@@ -29,3 +29,5 @@ Verification uses synthetic local environment values and DEBUG=False. No applica
 ## Remaining acceptance
 
 Next: DJUI-001 — inspect the corrected `/` and `/settings/` on desktop and mobile, an open dropdown, keyboard interaction, light/dark themes and the largest text size; then review/merge the fix PR. This work does not claim general production readiness. Earlier implementation and hosting evidence remains in [the original refresh archive](2027-01-02-interface-refresh.md).
+
+Implementation commit: `07d48023f51b8164d82ac58c744ae6b81cf5de92`. Published in [draft PR #29](https://github.com/joemar25/MarCustomDjangoTemplate/pull/29) on `fix/starter-layout-dropdowns`. Main and the live service are unchanged by this fix; post-fix rendered acceptance and merge remain pending.
