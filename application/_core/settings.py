@@ -98,7 +98,7 @@ USE_TZ = True
 
 
 # Mar: Custom Static File Area for CSS & JS
-STATIC_URL = "application/static/"
+STATIC_URL = "/application/static/"
 STATIC_ROOT = BASE_DIR.parent / "static"
 
 # for local static files locator for each application created

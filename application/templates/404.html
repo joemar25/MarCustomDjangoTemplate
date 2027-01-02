@@ -1,11 +1,3 @@
-<!-- NOTE: set the DEBUG=True to False to see this page in the settings.py -->
-
 {% extends 'base.html' %}
-
-{% block title %} Page Not Found {% endblock title %}
-
-{% block content %}
-
-Page not Found
-
-{% endblock content %}
+{% block title %}Page not found{% endblock %}
+{% block content %}<div class="site-width error-page"><p class="eyebrow">404 / A small detour</p><h1>This page isn't here.</h1><p>The address may have changed. The starter is still a good place to begin.</p><a class="action action-primary" href="{% url 'index' %}">Back to overview <span aria-hidden="true">→</span></a></div>{% endblock %}

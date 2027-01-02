@@ -1,83 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Display preferences{% endblock %}
 {% block content %}
-
-<dialog id="settings_modal" class="modal">
-    <div
-        class="modal-box mx-auto min-h-screen lg:min-h-0 w-full max-w-screen-lg rounded-lg p-4 shadow-lg lg:w-4/5 xl:w-3/5">
-        <form method="dialog" class="h-full w-full flex flex-col justify-center items-center mx-auto">
-            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <h3 class="mb-4 text-lg font-bold text-center"> Settings </h3>
-
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-2 w-full text-center">
-                <!-- Font Type Adjustment -->
-                <div class="mb-4">
-                    <label for="font-type-selector" class="text-center flex flex-col items-center">
-                        <span class="text-lg">Font Type</span>
-                    </label>
-                    <div class="relative mt-2">
-                        <select id="font-type-selector" class="select select-bordered w-full max-w-xs capitalize"
-                            data-adjust-font-type>
-                            <option disabled selected>Select Theme</option>
-                            <!-- font type options populated by JavaScript -->
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Contrast Adjustment -->
-                <div class="mb-4">
-                    <label for="contrast-selector" class="text-center flex flex-col items-center">
-                        <span class="text-lg">Contrast</span>
-                    </label>
-                    <div class="relative mt-2">
-                        <select id="contrast-selector" class="select select-bordered w-full max-w-xs capitalize"
-                            data-adjust-contrast>
-                            <option disabled selected>Select Theme</option>
-                            <!-- contrast options populated by JavaScript -->
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Font Size Adjustment -->
-                <div class="mb-4">
-                    <label for="font-size-selector" class="text-center flex flex-col items-center">
-                        <span class="text-lg">Font Size</span>
-                    </label>
-                    <div class="relative mt-2">
-                        <select id="font-size-selector" class="select select-bordered w-full max-w-xs capitalize"
-                            data-adjust-font-size>
-                            <option disabled selected>Select Theme</option>
-                            <!-- font size options populated by JavaScript -->
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Theme Configuration -->
-                <div class="mb-4">
-                    <label for="theme-selector" class="text-center flex flex-col items-center">
-                        <span class="text-lg">Theme</span>
-                    </label>
-                    <div class="relative mt-2">
-                        <select id="theme-selector" class="select select-bordered w-full max-w-xs capitalize"
-                            data-choose-theme>
-                            <option disabled selected>Select Theme</option>
-                            <!-- theme options populated by JavaScript -->
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-center mt-4 w-full">
-                <button id="defaultButton" type="button" class="btn w-1/4">
-                    <span> Default </span>
-                </button>
-            </div>
-        </form>
-    </div>
-    <form method="dialog" class="modal-backdrop">
-        <button>Hidden Close Button</button>
-    </form>
-</dialog>
-
-{% endblock content %}
+<div class="site-width preferences-page">
+  <header class="page-heading"><p class="eyebrow">Make yourself at home</p><h1>A page that feels<br><em>more like you.</em></h1><p>Adjust the display and see it change as you go. These choices apply across the starter, in this browser.</p></header>
+  <noscript><p class="notice">Display preferences need JavaScript. You can still read every page and explore the source.</p></noscript>
+  <div class="preferences-layout">
+    <section class="preferences-panel" aria-labelledby="preferences-title">
+      <div class="panel-heading"><h2 id="preferences-title">Display preferences</h2><span class="panel-tag">Local to your browser</span></div>
+      {% for field in preference_fields %}
+      <div class="preference-field"><label for="{{ field.id }}">{{ field.label }}</label><p id="{{ field.id }}-hint">{{ field.hint }}</p><select id="{{ field.id }}" data-preference="{{ field.key }}" aria-describedby="{{ field.id }}-hint" disabled>{% for option in field.choices %}<option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}</select></div>
+      {% endfor %}
+      <div class="reset-row"><button id="defaultButton" class="action action-secondary" type="button" disabled>Reset to defaults</button><p>Light theme, Open Sans,<br>standard size and contrast.</p></div>
+      <p id="preference-status" class="preference-status" role="status"></p>
+    </section>
+    <section class="reading-preview" aria-labelledby="preview-title"><div class="preview-top"><p class="eyebrow">Live preview</p><span class="preview-marker" aria-hidden="true">Aa</span></div><p class="preview-kicker">A small change in perspective</p><h2 id="preview-title">Good design leaves<br>room for you.</h2><p>Sometimes a different font makes a paragraph easier to follow. Sometimes a quieter theme feels better at the end of the day.</p><p>Try the controls beside this page. The text, surfaces, and colors you see here are the same ones used throughout the starter.</p><blockquote>Start with something simple.<br>Make it comfortable. Then build.</blockquote><div class="preview-sample"><span class="panel-tag">Django</span><a href="{% url 'main' %}">See the example page <span aria-hidden="true">→</span></a></div><p class="preview-footnote">No account. No server-side preference profile.</p></section>
+  </div>
+</div>
+{% endblock %}

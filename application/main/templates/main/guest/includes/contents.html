@@ -1,2 +1,13 @@
-<p class="skeleton mb-2"> {{ data }} </p>
-<p class="skeleton"> My {{ function_data }} is Joemar </p>
+<section class="example-grid" aria-labelledby="example-title">
+  <div class="example-output"><p class="eyebrow">From the Django view</p><h2 id="example-title">Hello from the server.</h2><p>These values were passed into the template when this page was requested.</p><dl class="context-values"><div><dt>Context value</dt><dd>{{ data }}</dd></div><div><dt>Helper result</dt><dd>{{ function_data }}</dd></div></dl></div>
+  <div class="code-sample"><p class="eyebrow">A familiar Django pattern</p><pre><code>{% verbatim %}def main(request):
+    context = {
+        "data": "A server-rendered page",
+        "function_data": try_me(),
+    }
+    return render(
+        request,
+        "main/guest/index.html",
+        context,
+    ){% endverbatim %}</code></pre></div>
+</section>
