@@ -1,39 +1,9 @@
-<!-- navigation.html -->
-
-<div id="navigation" class="text-upper text-lg b border-b p-4">
-
-    {% if request.resolver_match.view_name != 'index' and request.resolver_match.view_name != '' %}
-
-    <a href="{% url 'index' %}" data-tip="Home Page"
-        class="tooltip tooltip-bottom btn cursor-pointer px-3 py-2 rounded-lg skeleton">
-        Home
-    </a>
-
-    {% else %}
-
-    <a href="{% url 'main' %}" data-tip="Main Page"
-        class="tooltip tooltip-bottom btn cursor-pointer px-3 py-2 rounded-lg skeleton">
-        Main
-    </a>
-
-    {% url 'admin:index' as admin_url %}
-    {% if admin_url %}
-    <a href="{{ admin_url }}" title="Go to Admin Page" data-tip="Admin Page"
-        class="tooltip tooltip-bottom btn cursor-pointer px-3 py-2 rounded-lg skeleton">
-        Admin
-    </a>
-    {% endif %}
-
-    {% endif %}
-
-    <button id="fullscreen-btn" data-tip="Fullscreen"
-        class="tooltip tooltip-bottom btn cursor-pointer px-3 py-2 rounded-lg skeleton">
-        <i class="fas fa-expand"></i>
-    </button>
-
-    <button onclick="settings_modal.showModal()" data-tip="Settings"
-        class="tooltip tooltip-bottom btn cursor-pointer px-3 py-2 rounded-lg skeleton">
-        <i class="fa-sharp fa-solid fa-gear"></i>
-    </button>
-
-</div>
+<header class="site-header site-width">
+  <a class="brand" href="{% url 'index' %}" aria-label="Mar starter home"><span class="brand-symbol" aria-hidden="true">m.</span><span>mar<span class="brand-divider"> / </span><span class="brand-caption">django starter</span></span></a>
+  <nav aria-label="Main">
+    <a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'index_alias' %} aria-current="page"{% endif %}>Overview</a>
+    <a href="{% url 'main' %}"{% if request.resolver_match.url_name == 'main' or request.resolver_match.url_name == 'main_alias' %} aria-current="page"{% endif %}>Example page</a>
+    <a class="preferences-link" href="{% url 'settings' %}"{% if request.resolver_match.url_name == 'settings' %} aria-current="page"{% endif %}>Preferences <span aria-hidden="true">→</span></a>
+    <button type="button" id="fullscreen-btn" class="fullscreen-button" aria-pressed="false" hidden>Full screen</button>
+  </nav>
+</header>

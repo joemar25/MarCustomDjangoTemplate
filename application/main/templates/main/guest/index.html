@@ -1,12 +1,9 @@
 {% extends 'base.html' %}
-{% load static %}
-
-{% block title %} Welcome Guest {% endblock title %}
-
+{% block title %}Example page{% endblock %}
 {% block content %}
-
-{% include 'main/guest/includes/contents.html' %}
-
-<!-- put other include here -->
-
-{% endblock content %}
+<div class="site-width example-page">
+  <header class="page-heading"><p class="eyebrow">Your first page</p><h1>Already connected.<br><em>Ready for your idea.</em></h1><p>A small, server-rendered example. This page inherits the shared layout and receives its content from a Django view.</p></header>
+  {% include 'main/guest/includes/contents.html' %}
+  <div class="example-next"><h2>Same layout. A different page.</h2><p>The navigation, footer, and your display preferences follow you here. Replace this example with the first feature of your application.</p><a class="text-link" href="{% url 'settings' %}">Adjust the display <span aria-hidden="true">→</span></a></div>
+</div>
+{% endblock %}
