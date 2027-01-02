@@ -1,27 +1,42 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A reusable Django starter by Joemar Cardiño. Shared layouts and display preferences, ready for your next idea.">
-  <meta name="author" content="Joemar Cardiño">
-  <title>{% block title %}Django Starter{% endblock %} · Mar</title>
-  <link rel="icon" href="{% static 'img/icon.png' %}" type="image/png">
-  {% include 'global-includes/head-css.html' %}
-  {% include 'global-includes/head-js.html' %}
-</head>
-<body class="starter-shell">
-  <a class="skip-link" href="#content">Skip to content</a>
-  {% include 'global-includes/navigation.html' %}
-  <main id="content" class="site-main" tabindex="-1">
-    {% block content %}{% endblock %}
-  </main>
-  <p id="app-status" class="site-status" role="status"></p>
-  <footer class="site-footer site-width">
-    <a class="brand footer-brand" href="{% url 'index' %}"><span class="brand-symbol" aria-hidden="true">m.</span> A starting point, by Joemar.</a>
-    <p>Original starter built before I used AI coding tools.<br>Interface refreshed with AI assistance in January 2027.</p>
-    <a class="subtle-link" href="https://github.com/joemar25/MarCustomDjangoTemplate" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-  </footer>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="A reusable Django starter by Joemar Cardiño. Shared layouts and display preferences, ready for your next idea.">
+    <meta name="author" content="Joemar Cardiño">
+    <title>{% block title %}Django Starter{% endblock %} · Mar</title>
+    <link rel="icon" href="{% static 'img/icon.png' %}" type="image/png">
+    {% include 'global-includes/head-css.html' %}
+    {% include 'global-includes/head-js.html' %}
+  </head>
+  <body class="starter-shell">
+    <a class="skip-link" href="#content">Skip to content</a>
+    {% include 'global-includes/navigation.html' %}
+
+    <main id="content" class="site-main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    <p id="app-status" class="site-status" role="status"></p>
+
+    <footer class="site-footer site-width">
+      <a class="brand footer-brand" href="{% url 'index' %}">
+        <span class="brand-symbol" aria-hidden="true">m.</span>
+        A starting point, by Joemar.
+      </a>
+      <p>
+        Original starter built before I used AI coding tools.<br>
+        Interface refreshed with AI assistance in January 2027.
+      </p>
+      <a class="subtle-link"
+         href="https://github.com/joemar25/MarCustomDjangoTemplate"
+         target="_blank"
+         rel="noopener noreferrer">
+        Source on GitHub <span aria-hidden="true">↗</span>
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </footer>
+  </body>
 </html>

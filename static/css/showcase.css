@@ -156,7 +156,8 @@ select:disabled {
 .site-main {
   flex: 1;
 }
-.hero {
+/* App layout: do not use DaisyUI hero, which overlaps direct children. */
+.starter-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(36px, 6vw, 90px);
@@ -533,16 +534,89 @@ h1 em {
   color: var(--muted);
   font-size: 12px;
 }
-.preference-field select {
+/* Native controls own selection, keyboard navigation and mobile pickers. */
+.preference-select {
   display: block;
   width: 100%;
-  min-height: 46px;
-  padding: 8px 12px;
+  min-inline-size: 0;
+  min-height: 48px;
+  padding: 11px 14px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 9px;
   color: var(--ink);
-  background: var(--page);
+  background: var(--surface);
+  font: inherit;
   font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.preference-select:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.preference-select:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.preference-select:disabled {
+  cursor: not-allowed;
+}
+.preference-select option {
+  color: var(--ink);
+  background: var(--surface);
+}
+/* Enhance desktop pickers where supported; touch keeps the OS picker. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    .preference-select,
+    .preference-select::picker(select) {
+      appearance: base-select;
+    }
+    .preference-select::picker(select) {
+      min-inline-size: anchor-size(width);
+      max-inline-size: calc(100vw - 40px);
+      max-block-size: min(22rem, 60dvh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px;
+      margin-block: 7px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      box-shadow: 0 14px 35px -14px
+        color-mix(in srgb, var(--ink) 30%, transparent);
+    }
+    .preference-select::picker-icon {
+      color: var(--muted);
+      margin-inline-start: 18px;
+    }
+    .preference-select:open::picker-icon {
+      transform: rotate(180deg);
+    }
+    .preference-select option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .preference-select option:hover,
+    .preference-select option:focus-visible {
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    }
+    .preference-select option:checked {
+      color: var(--accent-ink);
+      background: var(--accent);
+    }
+    .preference-select option::checkmark {
+      color: currentColor;
+    }
+  }
 }
 .reset-row {
   display: flex;
@@ -724,7 +798,7 @@ h1 em {
   .brand-caption {
     display: none;
   }
-  .hero {
+  .starter-hero {
     padding-block: 65px;
     gap: 32px;
   }
@@ -766,12 +840,12 @@ h1 em {
     margin-left: auto;
     padding-inline: 9px;
   }
-  .hero,
+  .starter-hero,
   .preferences-layout,
   .example-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero {
+  .starter-hero {
     padding: 45px 0;
     gap: 37px;
   }

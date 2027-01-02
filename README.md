@@ -63,6 +63,13 @@ After changing templates or assets, rebuild and run `python manage.py collectsta
 
 Before deploying, configure a real secret, `DEBUG=False`, exact allowed hosts and HTTPS; review dependencies and deployment settings separately. There is no blanket production-readiness claim. Current unresolved work is in the [single backlog](docs/BACKLOG.md).
 
+## Interface maintenance
+
+- **Keep app layouts separate from framework components.** The landing grid uses `.starter-hero`. DaisyUI's `.hero > *` explicitly puts every direct child into the same grid cell, so using that class for two independent columns makes them overlap. Do not solve a selector collision with positional offsets or z-index; use an app-owned layout class and check both desktop and phone layouts.
+- **Keep dropdowns native.** `main/settings.html` renders labelled, named select controls from the shared option catalog. `showcase.css` styles their controls and enhances the desktop picker with `appearance: base-select` where supported. Touch devices retain their operating-system picker. Selection, keyboard behavior and focus stay with the browser; no JavaScript listbox or extra picker library is needed.
+- **Keep the code readable.** Django blocks and HTML elements use multiple lines with two-space template indentation. Preference definitions in `views.py` have explicit fields and readable option labels. Add a comment for framework constraints or non-obvious behavior, rather than restating straightforward code.
+- **Verify the combined result.** Build and collect assets after changing CSS or templates. Run the preference and Django tests plus the HTTP smoke check, then visually check `/` and `/settings/` on desktop and mobile, including an open dropdown, keyboard focus, both light/dark colors and the largest text size. HTTP and data tests alone do not validate layout.
+
 ## Attribution
 
 Original starter by [Joemar Cardiño](https://github.com/joemar25). Theme system: [DaisyUI](https://daisyui.com/) and [Tailwind CSS](https://tailwindcss.com/). Original loading-animation reference: [Skeleton tutorial](https://www.youtube.com/watch?v=tvGR675k5No); the refreshed pages do not hide content behind an artificial loader. See [LICENSE](LICENSE).
