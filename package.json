@@ -6,7 +6,7 @@
     "dev-js": "webpack --watch --mode development",
     "build:css": "tailwindcss -i application/static/css/css-input.css -o application/static/css/index.css --minify",
     "build:js": "webpack --mode production --devtool false",
-    "build": "npm run build:js && npm run build:css",
+    "build:assets": "npm run build:js && npm run build:css",
     "test": "node --test tests/*.test.mjs",
     "smoke": "node tests/smoke.mjs"
   },

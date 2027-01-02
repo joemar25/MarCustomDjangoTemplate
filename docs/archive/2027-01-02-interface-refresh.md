@@ -32,3 +32,9 @@ The old README is preserved in [historical reference](readme-before-interface-re
 ## Remaining acceptance
 
 Source review and rendered desktop/mobile acceptance are separate. Rendered desktop/mobile acceptance remains blocked by the actual Django preview attachment failure; no general production-readiness verdict is made. Initial installation reported 15 npm findings (6 moderate, 8 high, 1 critical). All had fixes within existing version ranges; `npm audit fix --ignore-scripts` updated the lockfile without a forced major upgrade and reported zero remaining vulnerabilities. The affected production assets were rebuilt and checks repeated. Python requirements remain unpinned. Implementation commit: `ef30eb6af9751e882d1773621cde41dd7ab98e8f`. Published for review in [draft PR #28](https://github.com/joemar25/MarCustomDjangoTemplate/pull/28) on `ui/django-starter-refresh`. Main is unchanged; rendered acceptance and merge remain pending. No deployment was performed.
+
+## Release preflight
+
+The owner supplied a screenshot of the old live Render interface. HTTP verification returned the old Welcome title and placeholder content, with no showcase stylesheet; PR #28 was still an unmerged draft. Live merge/deployment approval was requested separately.
+
+The Vercel status on the reviewed branch failed while the current main status passed. The new generic npm build script was renamed to the explicitly scoped uild:assets command to keep frontend asset generation distinct from the Django platform build. This is an isolated hypothesis check on the review branch; hosted verification must confirm the result before calling the preview issue fixed. The actual application asset generation commands are unchanged. Current Vercel build documentation: https://vercel.com/docs/frameworks/full-stack/django and https://vercel.com/docs/builds/configure-a-build .

@@ -22,7 +22,7 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 npm ci
-npm run build
+npm run build:assets
 ```
 
 Create a local `.env` beside `manage.py` (never commit it):
@@ -51,7 +51,7 @@ Page templates live in `application/main/templates/main/`; the shared shell live
 npm run dev-tw
 npm run dev-js
 # One-off production asset build:
-npm run build
+npm run build:assets
 npm test
 python manage.py test application.main
 python manage.py check
